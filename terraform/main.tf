@@ -1,12 +1,12 @@
-resource "aws_security_group" "secure_sg" {
-  name = "secure-security-group"
+resource "aws_security_group" "insecure_sg" {
+  name = "insecure-security-group"
 
   ingress {
-    description = "Allow SSH from trusted IP only"
+    description = "Allow SSH from anywhere"
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"
-    cidr_blocks = ["203.0.113.10/32"]
+    cidr_blocks = ["0.0.0.0/0"]
   }
 
   egress {
