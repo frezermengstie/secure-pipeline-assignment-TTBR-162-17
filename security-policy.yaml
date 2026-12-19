@@ -1,0 +1,32 @@
+# Security Policy for Secure CI/CD Pipeline
+
+policy:
+  name: Secure CI/CD Security Policy
+  version: "1.0"
+
+  hard_gate:
+    enabled: true
+    severities:
+      - CRITICAL
+      - HIGH
+    action: fail
+    message: >
+      Critical and high vulnerabilities must be fixed
+      before the code can be merged.
+
+  soft_gate:
+    enabled: true
+    severities:
+      - MEDIUM
+      - LOW
+    action: warn
+    message: >
+      Medium and low vulnerabilities must be reported
+      but will not block the build.
+
+  exceptions:
+    - id: CVE-2022-40897
+      action: ignore
+      reason: Temporary risk acceptance pending remediation.
+      expires: "2027-01-18"
+      owner: Security Team

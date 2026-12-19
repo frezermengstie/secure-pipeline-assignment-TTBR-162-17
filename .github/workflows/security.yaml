@@ -70,3 +70,52 @@ jobs:
         with:
           directory: terraform/
           soft_fail: false
+
+  trivy-hard-gate:
+    name: Trivy Hard Security Gate
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run strict Trivy scan
+        uses: aquasecurity/trivy-action@0.36.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          scanners: vuln
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          trivyignores: .trivyignore.yaml
+          format: table
+          exit-code: '1'
+
+  trivy-soft-gate:
+    name: Trivy Soft Security Gate
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run soft Trivy scan
+        uses: aquasecurity/trivy-action@0.36.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          scanners: vuln
+          severity: MEDIUM,LOW
+          ignore-unfixed: true
+          trivyignores: .trivyignore.yaml
+          format: json
+          output: trivy-soft-report.json
+          exit-code: '0'
+
+      - name: Upload soft scan report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: trivy-soft-security-report
+          path: trivy-soft-report.json
+          if-no-files-found: warn               
