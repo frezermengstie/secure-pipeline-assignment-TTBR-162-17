@@ -1,4 +1,4 @@
 vulnerabilities:
   - id: CVE-2022-40897
-    expired_at: "2027-01-18"
-    statement: Temporary approved exception pending remediation.
+    expired_at: "2027-01-18T00:00:00Z"
+    statement: "Temporary approved exception pending remediation."
