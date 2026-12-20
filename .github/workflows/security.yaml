@@ -154,5 +154,5 @@ jobs:
       - name: Run OWASP ZAP Baseline Scan
         uses: zaproxy/action-baseline@v0.12.0
         with:
-          target: 'https://github.com/frezermengstie/secure-pipeline-assignment-TTBR-162-17/actions'
+          target: 'https://github.com/frezermengstie/secure-pipeline-assignment-TTBR-162-17'
           artifact_name: 'zap-scan-report'
